@@ -1,0 +1,34 @@
+CONFIG_IDF_TARGET="esp32s3"
+
+# 16MB Flash（与 ECA 板一致）
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# ⚠️ 不要开 PSRAM：本板 octal PSRAM 与当前配置不匹配，开了会在
+#    cpu_start 阶段直接 abort() 反复重启（实测踩过）。
+#    本项目只用 ~350KB 内部 RAM，完全不需要 PSRAM。
+
+# 分区表（预留 OTA 与网页数据区，方便以后加 net.c）
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# 主任务栈
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# 日志：默认 INFO，控制台走 UART0（右侧 UART 口 → COM8）
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y
+
+# ============================================================
+#  原生 USB（GPIO19/20）：本项目暂时不用 USBi，但保留 OTG 能力
+#  ⚠️ USB-Serial-JTAG 与 USB-OTG 共用 PHY，日志/烧录仍走 UART0，不受影响
+# ============================================================
+CONFIG_USJ_ENABLE_USB_SERIAL_JTAG=n
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=n
+
+# FreeRTOS tick 1000Hz：编码器按键长按判定需要 1ms 分辨率
+CONFIG_FREERTOS_HZ=1000
+
+# I2C 主机驱动
+CONFIG_I2C_ENABLE_DEBUG_LOG=n
