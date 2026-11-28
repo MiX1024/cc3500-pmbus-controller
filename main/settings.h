@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 /*
  * settings.h —— 断电保持（NVS）

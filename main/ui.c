@@ -1,4 +1,4 @@
-﻿#include "ui.h"
+#include "ui.h"
 #include "st7789.h"
 #include "pmbus.h"
 #include "psu.h"

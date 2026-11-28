@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """独立验证 accel.c 的加速算法（Python 重写一份，逐行对照）。
 
 没有主机 gcc 也没关系：把 accel.c 的逻辑原样翻译到 Python，

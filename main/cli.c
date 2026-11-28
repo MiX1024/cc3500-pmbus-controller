@@ -1,4 +1,4 @@
-﻿#include "cli.h"
+#include "cli.h"
 #include "pmbus.h"
 #include "psu.h"
 #include "settings.h"
