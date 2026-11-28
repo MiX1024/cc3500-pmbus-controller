@@ -523,7 +523,7 @@ cc3500_ctrl/
 │   ├── 02_menu.png        菜单截图
 │   ├── 03_detail.png      详情页截图
 │   ├── 04_ilimit.png      限流页截图
-│   └── cc3500ac52fb2_datasheet.txt   datasheet 提取的文本（离线检索用）
+│   └── （datasheet 全文未包含，版权归 OmniOn Power）
 ├── build.ps1              一键构建/烧录
 ├── partitions.csv
 ├── sdkconfig.defaults
@@ -663,7 +663,16 @@ python tools\psu.py on          # 开输出
 
 ## 许可 / 致谢
 
+本项目基于 **MIT License** 开源 —— 可自由使用、修改、分发与商用，只需保留版权声明。
+完整条款见 [`LICENSE`](LICENSE)。
+
+> **Copyright (c) 2026 MiX1024**
+
 屏幕驱动（`st7789.c/.h`）与编码器/日志缓冲沿用之前的
 [ADAU1452 ESP32 控制器](https://github.com/MiX1024/adau1452-esp32-controller) 项目（MIT）。
 
 PMBus 实现依据 OmniOn **CC3500AC52FB/FB2 Datasheet Rev 7.8** 与 PMBus 1.2 规范独立编写。
+
+> ⚠️ 本仓库**不包含** OmniOn 的 datasheet 原文或其全文提取。datasheet 版权归
+> OmniOn Power Inc. 所有，请从官方渠道获取：OmniOn Power CC3500AC52FB/FB2 Datasheet。
+> 本文档中引用的页码与原文均用于说明实现依据。

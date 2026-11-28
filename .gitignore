@@ -13,3 +13,6 @@ docs/raw.ppm
 # 编辑器
 .vscode/
 *.code-workspace
+
+# datasheet 全文提取（版权归 OmniOn Power，不随仓库分发）
+docs/cc3500ac52fb2_datasheet.txt
